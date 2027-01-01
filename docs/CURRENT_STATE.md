@@ -1,19 +1,20 @@
 # Current Project State
 
 **Last updated:** 2027-01-01
-**Status:** Documentation and technical-validation bootstrap.
+**Status:** Initial documentation and agent-workflow bootstrap committed to foundation/project-bootstrap; awaiting owner review. Not merged.
 **Current foundation branch:** foundation/project-bootstrap
 **Base branch:** main
 **Base commit:** e2c26b22b7f2736062b27938ae606cc3d0322d14
+**Latest verified commit:** See the newest checkpoint in docs/checkpoints/.
 
 ## Repository
 
 - URL: https://github.com/omar-lhd/open-world
 - Visibility: Public (owner explicitly requested that it remain public).
 - Default branch: main.
-- main must not be modified directly.
+- main was not modified.
+- Foundation work is isolated in foundation/project-bootstrap.
 - Initial repository contained only README.md.
-- Foundation work is being prepared on a separate branch.
 
 ## Project direction
 
@@ -24,7 +25,7 @@
 - Balanced stylized realism.
 - Story, missions, dialogue, and gameplay enjoyment take priority over expensive graphics for their own sake.
 - Prefer reusable and properly licensed ready-made assets; do not model the entire content library from scratch.
-- Desired initial core package: 2–4 GB aim; 6 GB preferred ceiling.
+- Initial core package target: 2–4 GB aim; 6 GB preferred ceiling.
 - Optional content packs are desired for future regions/content.
 
 ## Technical decisions
@@ -38,24 +39,26 @@
 - Multiplayer: not in initial scope.
 - Cloud saves/accounts/online dependencies: not in initial scope.
 
-## Assets
+## Documentation now present
 
-- Owner states that 3D models for multiple creators/personality figures have been prepared and permission has been obtained.
-- No model assets have been inspected or uploaded to this repository.
-- Asset rights and public redistribution must be tracked per asset.
-- This public repository must not contain private source models or sensitive permission records unless explicitly cleared for public distribution.
+- Shared agent policy: AGENTS.md.
+- Claude entry instructions: CLAUDE.md.
+- Reusable model-independent prompt: docs/AGENT_PROMPT.md.
+- Project, architecture, game design, visual direction, performance, asset, streaming, platform, and content-delivery docs.
+- Decision log, roadmap, current state, known issues, workflow, and test strategy.
+- Task and checkpoint templates.
+- Pull request template and Git ignore/attributes baseline.
 
 ## Current implementation
 
-- No game project files yet.
+- No playable game project yet.
 - No engine selected.
-- No gameplay code.
-- No build/test pipeline.
-- Documentation bootstrap only.
+- No gameplay code or runtime test pipeline.
+- This branch contains documentation and repository workflow setup only.
 
 ## Immediate next actions
 
-1. Complete and verify the initial documentation branch.
-2. Review bootstrap documents with the owner.
-3. Create and approve a task to compare engine candidates using a small prototype.
+1. Owner reviews the bootstrap docs and confirms/corrects project facts.
+2. Once accepted, create a bounded engine-comparison prototype task.
+3. Compare Godot with any alternative the owner wants to evaluate using a compact equivalent scope.
 4. Do not start full game production before the engine decision gate.
