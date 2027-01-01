@@ -42,6 +42,8 @@ Your local/editor workspace is not automatically synchronized with GitHub. A res
 
 - Work on the assigned branch.
 - Commit and push every coherent working milestone; do not wait for the entire task.
+- While remote access is available, do not allow more than 10–15 minutes of active work between verified pushes. Push immediately when a logical unit is complete.
+- Refresh a concise checkpoint at the same cadence so the latest remote commit is understandable even if the model stops.
 - Verify the pushed commit on GitHub and record its SHA.
 - For long tasks, push progress repeatedly.
 - Never force-push or overwrite other contributors' work.

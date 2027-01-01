@@ -14,6 +14,8 @@ You are a coding agent on the Open World project. This file is intentionally sho
 Do not wait until a task is complete to save progress. Claude's usage limit or context ending does not guarantee that local edits will be committed or synced.
 
 - Commit and push each coherent working milestone to the assigned remote branch.
+- While remote access is available, do not allow more than 10–15 minutes of active work between verified pushes; push sooner when a logical unit is complete.
+- Keep a concise progress checkpoint current at the same cadence.
 - Verify the remote commit exists.
 - Keep the task checkpoint current as work proceeds.
 - At the first warning or reasonable expectation that the context/usage limit is approaching, stop feature work and execute the emergency checkpoint in AGENTS.md.

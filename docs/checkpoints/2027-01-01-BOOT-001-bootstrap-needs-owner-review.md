@@ -21,7 +21,7 @@ Created the first project documentation and cross-agent workflow foundation on a
 - Created the Claude entry point in CLAUDE.md.
 - Created the reusable model-independent prompt in docs/AGENT_PROMPT.md.
 - Added explicit local-workspace versus remote-persistence rules.
-- Added frequent commit/push requirements and a mandatory emergency checkpoint protocol for approaching usage/context limits.
+- Added frequent commit/push requirements, a 10–15 minute maximum active-work interval between verified pushes while remote access is available, and a mandatory emergency checkpoint protocol for approaching usage/context limits.
 - Added project bible, architecture, game design scope, visual direction, performance targets, asset pipeline and registry, region streaming, content delivery, and platform requirements.
 - Added decision log, roadmap, current state, known issues, workflow, and test strategy.
 - Added task and checkpoint templates and a bootstrap review task.

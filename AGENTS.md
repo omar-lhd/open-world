@@ -82,11 +82,12 @@ Important: edits in an agent's local workspace are NOT automatically saved to th
 Therefore:
 1. Fetch and sync the assigned branch before editing.
 2. Commit and push at each coherent, working milestone. Do not wait until the entire task is finished.
-3. For multi-step tasks, make an initial progress commit after establishing the safe baseline, then commit after each meaningful unit (for example: one working system, one validated integration, or one documentation milestone).
-4. Keep commits focused and descriptive. Never put unrelated work into one commit merely to reduce commit count.
-5. Verify that the pushed commit is visible on the remote branch before reporting it as saved.
-6. Record the latest pushed commit SHA in the task report/checkpoint.
-7. If the agent cannot push because of permissions, network, missing credentials, or unavailable tools, explicitly say the work is NOT safely persisted. Provide a patch or exact recovery instructions if possible. Never imply automatic synchronization.
+3. While remote access is available, do not allow more than 10–15 minutes of active implementation to pass without a verified push. Push sooner whenever a logical unit is complete. This is a safety ceiling, not a reason to create meaningless commits.
+4. For multi-step tasks, make an initial progress commit after establishing the safe baseline, then commit after each meaningful unit (for example: one working system, one validated integration, or one documentation milestone). Refresh the task checkpoint at the same cadence so the remote branch explains what the latest commit contains.
+5. Keep commits focused and descriptive. Never put unrelated work into one commit merely to reduce commit count.
+6. Verify that the pushed commit is visible on the remote branch before reporting it as saved.
+7. Record the latest pushed commit SHA in the task report/checkpoint.
+8. If the agent cannot push because of permissions, network, missing credentials, or unavailable tools, explicitly say the work is NOT safely persisted. Provide a patch or exact recovery instructions if possible. Never imply automatic synchronization.
 
 A file existing in the editor or agent workspace is not proof that it exists on GitHub. A successful commit is not proof of remote persistence until the push/remote state is verified.
 
