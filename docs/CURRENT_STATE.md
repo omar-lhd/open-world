@@ -1,9 +1,9 @@
 # Current Project State
 
 **Last updated:** 2027-01-01
-**Status:** Documentation and agent-governance bootstrap committed to foundation/project-bootstrap; awaiting owner review. Not merged.
+**Status:** Project documentation and proactive agent/asset workflow are committed to foundation/project-bootstrap; awaiting owner review. Not merged.
 **Current foundation branch:** foundation/project-bootstrap
-**Latest previously verified head:** a308f56af6e77aa84899a46b322e2c561d803607
+**Latest branch head:** See the newest committed checkpoint and the verified GitHub branch head.
 
 ## Repository
 
@@ -11,7 +11,7 @@
 - Visibility: Public (explicit owner instruction).
 - Default branch: main.
 - main has not been modified by bootstrap work.
-- All bootstrap work is on foundation/project-bootstrap.
+- All bootstrap work is isolated on foundation/project-bootstrap.
 
 ## Project direction
 
@@ -38,35 +38,36 @@
 
 ## Agent operating model
 
-- AGENTS.md is the shared operating contract.
-- docs/AGENT_PROMPT.md is the reusable model-independent master prompt for every agent, session, task, and checkpoint handoff.
+- AGENTS.md is the shared policy.
+- docs/AGENT_PROMPT.md is the model-independent master prompt to reuse for every agent, model, session, task, and handoff. Only active task/branch inputs change.
 - CLAUDE.md is the Claude-specific entry point.
-- Agents are expected to be proactive technical teammates, not passive task executors.
-- Agents must inspect assets, report readiness, think one to three milestones ahead, and create precise asset requests when needed.
-- Every checkpoint must include asset readiness and exact next steps.
-- Local edits are not considered safe until committed, pushed, and verified remotely.
-- While remote access is available, the maximum active-work interval between verified pushes is 10–15 minutes; push sooner at logical milestones.
+- Agents must behave as proactive engineering teammates: inspect project reality, challenge risky decisions with evidence, think ahead one to three milestones, and report missing dependencies early.
+- Asset readiness is mandatory at every task kickoff and checkpoint.
+- Missing assets require a specific request in docs/asset-requests/ using docs/ASSET_REQUEST_TEMPLATE.md.
+- Agents research specific asset listings and verify individual license/price/format information when search tools are available.
+- Local edits are not safe for handoff until committed, pushed, and remotely verified.
+- While remote access is available, no more than 10–15 minutes of active work should pass between verified pushes.
 - Emergency checkpoint is mandatory at the first warning of approaching limits or interruption.
 
 ## Asset status
 
-- Owner reports that multiple creator/personality character models have been prepared and permission has been obtained.
-- Their files have not yet been made accessible to this repository/workspace or inspected here.
-- No production vehicle, environment, or animation assets have been verified in the repo.
-- Because the repo is Public, private source models and permission evidence must stay in owner-approved secure storage unless redistribution is explicitly cleared.
-- See docs/ASSET_CATALOG.md and docs/ASSET_REGISTRY.md.
+- Owner reports multiple creator/personality character models have been prepared and that permission has been obtained.
+- Their source files are not accessible in this repository/workspace and have not been technically inspected here.
+- No production vehicle, environment, or animation pack has been verified in the repository.
+- The Public repository must not contain private source models, paid packages, private permission evidence, or uncleared assets.
+- See docs/ASSET_CATALOG.md, docs/ASSET_REGISTRY.md, and docs/ASSET_PIPELINE.md.
 
 ## Current implementation
 
 - No playable game project yet.
 - No engine selected.
 - No gameplay code or runtime test pipeline.
-- This branch contains documentation and governance only.
+- This branch contains documentation and agent governance only.
 
 ## Immediate next actions
 
-1. Owner reviews the project and agent governance docs on foundation/project-bootstrap.
+1. Owner reviews the project, reusable agent prompt, and proactive asset workflow on foundation/project-bootstrap.
 2. Once approved, prepare a compact engine-comparison prototype task.
-3. At engine-prototype planning, proactively request only the character/environment/animation assets that are actually needed.
-4. Compare Godot with the owner's chosen alternative using equivalent scope and real measurements.
+3. Before engine-prototype work, the assigned agent inspects candidate assets and creates precise requests only for models actually needed at that milestone.
+4. Compare Godot with the owner's selected alternative using equivalent scope and measured results.
 5. Do not start full game production before the engine decision gate.
