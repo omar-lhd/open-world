@@ -1,0 +1,27 @@
+# Normalize text files
+* text=auto eol=lf
+
+# Common 3D and texture formats are binary; add to LFS policy only after approval
+*.glb binary
+*.gltf text
+*.fbx binary
+*.blend binary
+*.obj text
+*.mtl text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.tga binary
+*.exr binary
+*.hdr binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.flac binary
+*.mp4 binary
+*.mov binary
+*.zip binary
+*.7z binary
+*.psd binary
+*.kra binary

@@ -1,0 +1,45 @@
+# Godot generated/import/cache data
+.godot/
+.import/
+.import
+.export/
+export.cfg
+export_presets.cfg
+
+# Build and packaging outputs
+/build/
+/dist/
+/exports/
+/bin/
+/obj/
+*.apk
+*.aab
+*.exe
+*.msi
+*.dmg
+*.app/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.old
+*.orig
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
