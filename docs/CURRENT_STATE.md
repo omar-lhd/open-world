@@ -1,20 +1,17 @@
 # Current Project State
 
 **Last updated:** 2027-01-01
-**Status:** Initial documentation and agent-workflow bootstrap committed to foundation/project-bootstrap; awaiting owner review. Not merged.
+**Status:** Documentation and agent-governance bootstrap committed to foundation/project-bootstrap; awaiting owner review. Not merged.
 **Current foundation branch:** foundation/project-bootstrap
-**Base branch:** main
-**Base commit:** e2c26b22b7f2736062b27938ae606cc3d0322d14
-**Latest verified commit:** See the newest checkpoint in docs/checkpoints/.
+**Latest previously verified head:** a308f56af6e77aa84899a46b322e2c561d803607
 
 ## Repository
 
 - URL: https://github.com/omar-lhd/open-world
-- Visibility: Public (owner explicitly requested that it remain public).
+- Visibility: Public (explicit owner instruction).
 - Default branch: main.
-- main was not modified.
-- Foundation work is isolated in foundation/project-bootstrap.
-- Initial repository contained only README.md.
+- main has not been modified by bootstrap work.
+- All bootstrap work is on foundation/project-bootstrap.
 
 ## Project direction
 
@@ -39,26 +36,37 @@
 - Multiplayer: not in initial scope.
 - Cloud saves/accounts/online dependencies: not in initial scope.
 
-## Documentation now present
+## Agent operating model
 
-- Shared agent policy: AGENTS.md.
-- Claude entry instructions: CLAUDE.md.
-- Reusable model-independent prompt: docs/AGENT_PROMPT.md.
-- Project, architecture, game design, visual direction, performance, asset, streaming, platform, and content-delivery docs.
-- Decision log, roadmap, current state, known issues, workflow, and test strategy.
-- Task and checkpoint templates.
-- Pull request template and Git ignore/attributes baseline.
+- AGENTS.md is the shared operating contract.
+- docs/AGENT_PROMPT.md is the reusable model-independent master prompt for every agent, session, task, and checkpoint handoff.
+- CLAUDE.md is the Claude-specific entry point.
+- Agents are expected to be proactive technical teammates, not passive task executors.
+- Agents must inspect assets, report readiness, think one to three milestones ahead, and create precise asset requests when needed.
+- Every checkpoint must include asset readiness and exact next steps.
+- Local edits are not considered safe until committed, pushed, and verified remotely.
+- While remote access is available, the maximum active-work interval between verified pushes is 10–15 minutes; push sooner at logical milestones.
+- Emergency checkpoint is mandatory at the first warning of approaching limits or interruption.
+
+## Asset status
+
+- Owner reports that multiple creator/personality character models have been prepared and permission has been obtained.
+- Their files have not yet been made accessible to this repository/workspace or inspected here.
+- No production vehicle, environment, or animation assets have been verified in the repo.
+- Because the repo is Public, private source models and permission evidence must stay in owner-approved secure storage unless redistribution is explicitly cleared.
+- See docs/ASSET_CATALOG.md and docs/ASSET_REGISTRY.md.
 
 ## Current implementation
 
 - No playable game project yet.
 - No engine selected.
 - No gameplay code or runtime test pipeline.
-- This branch contains documentation and repository workflow setup only.
+- This branch contains documentation and governance only.
 
 ## Immediate next actions
 
-1. Owner reviews the bootstrap docs and confirms/corrects project facts.
-2. Once accepted, create a bounded engine-comparison prototype task.
-3. Compare Godot with any alternative the owner wants to evaluate using a compact equivalent scope.
-4. Do not start full game production before the engine decision gate.
+1. Owner reviews the project and agent governance docs on foundation/project-bootstrap.
+2. Once approved, prepare a compact engine-comparison prototype task.
+3. At engine-prototype planning, proactively request only the character/environment/animation assets that are actually needed.
+4. Compare Godot with the owner's chosen alternative using equivalent scope and real measurements.
+5. Do not start full game production before the engine decision gate.

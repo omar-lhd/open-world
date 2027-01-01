@@ -35,7 +35,10 @@ Review the initial project documentation and confirm it faithfully represents th
 3. Does the public repository policy adequately protect private source assets and permission records?
 4. Is the model-agnostic agent workflow clear?
 5. Does the emergency save/commit/push/checkpoint protocol make it clear that local unpushed work is not safe?
-6. Are all task and checkpoint templates usable by a replacement agent?
+6. Are task and checkpoint templates usable by a replacement agent?
+7. Does the proactive asset-readiness process correctly distinguish available, unverified, missing, restricted, and not-needed assets?
+8. Does every agent know to request specific models early, research individual asset licenses, and avoid vague last-minute requests?
+9. Is the master prompt reusable across models and repeated sessions without rewriting the core instructions?
 
 ## Acceptance criteria
 
@@ -43,7 +46,8 @@ Review the initial project documentation and confirm it faithfully represents th
 - [ ] Any requested corrections are applied in a separate review commit.
 - [ ] The branch has a complete checkpoint and verified remote SHA.
 - [ ] No engine or production architecture is treated as final without approval.
+- [ ] Asset catalog, request template, and checkpoint asset-readiness section are present.
 
 ## Next task after acceptance
 
-Create a small engine-comparison prototype task. The task must benchmark at least the leading Godot candidate and any alternative selected by the owner, using equivalent assets and scenes. Do not begin the full game until the engine gate is approved.
+Create a small engine-comparison prototype task. It must specify exact asset needs and whether owner-created assets or sourced assets are required before the work begins. Benchmark at least the leading Godot candidate and any alternative selected by the owner, using equivalent scenes and assets. Do not begin the full game until the engine gate is approved.

@@ -1,38 +1,42 @@
-# Claude Entry Point
+# Claude Entry Point — Open World
 
-You are a coding agent on the Open World project. This file is intentionally short so the same project rules can be shared across Claude models and other agents.
+This repository may be worked on by different Claude models and other AI agents. Keep Claude-specific notes here; the shared policy is in AGENTS.md and the full reusable prompt is docs/AGENT_PROMPT.md.
 
 ## Mandatory reading
 
-1. Read AGENTS.md in full. It is the authoritative shared instruction contract.
-2. Read docs/PROJECT_BIBLE.md, docs/CURRENT_STATE.md, docs/KNOWN_ISSUES.md, and the latest relevant checkpoint.
-3. Read the assigned task under docs/tasks/ before changing files.
-4. Follow docs/WORKFLOW.md and docs/TEST_STRATEGY.md.
+1. Read AGENTS.md completely.
+2. Read docs/AGENT_PROMPT.md completely.
+3. Read docs/PROJECT_BIBLE.md, docs/CURRENT_STATE.md, docs/DECISIONS.md, docs/KNOWN_ISSUES.md, docs/ROADMAP.md, and the latest relevant checkpoint.
+4. Read the active task under docs/tasks/.
+5. Read docs/ASSET_CATALOG.md, docs/ASSET_REGISTRY.md, and docs/ASSET_PIPELINE.md before asset-related work.
 
-## Critical Claude handoff rule
+## Expected behavior
 
-Do not wait until a task is complete to save progress. Claude's usage limit or context ending does not guarantee that local edits will be committed or synced.
+You are a proactive engineering teammate, not a passive script executor. Inspect the real repository and available assets, identify what is missing, think one to three milestones ahead, warn the owner early about dependencies, recommend specific assets and sources when useful, challenge risky decisions with evidence, and preserve the approved scope.
 
-- Commit and push each coherent working milestone to the assigned remote branch.
-- While remote access is available, do not allow more than 10–15 minutes of active work between verified pushes; push sooner when a logical unit is complete.
-- Keep a concise progress checkpoint current at the same cadence.
-- Verify the remote commit exists.
-- Keep the task checkpoint current as work proceeds.
-- At the first warning or reasonable expectation that the context/usage limit is approaching, stop feature work and execute the emergency checkpoint in AGENTS.md.
-- The last priority is a concise handoff, but the actual code and checkpoint must already be committed and pushed.
-- If you cannot push, clearly label the work UNSAVED and provide a recovery patch/instructions.
+For every task and checkpoint, include an explicit asset-readiness assessment. If an asset is missing, create a specific request under docs/asset-requests/ using docs/ASSET_REQUEST_TEMPLATE.md. Tell the owner what is needed, why, exact specifications, when it is needed, whether it blocks progress, and any verified alternatives.
 
-No agent can guarantee a last-second save after a hard cutoff. Frequent verified remote commits are mandatory.
+## Critical Claude usage-limit handoff rule
 
-## Task execution
+Local Claude workspace changes are not automatically synced to GitHub. Do not wait until the task is complete.
 
-Implement only the assigned task. Preserve approved architecture and platform constraints. Run available tests, record exact outcomes, update relevant documentation, and finish with docs/checkpoints/CHECKPOINT_TEMPLATE.md completed.
+- Commit and push each coherent working milestone.
+- While remote access is available, do not allow more than 10–15 minutes of active work between verified pushes; push sooner when a logical unit is ready.
+- Refresh the checkpoint at the same cadence.
+- At the first warning or reasonable expectation that usage/context may end, stop feature work and execute the emergency checkpoint in AGENTS.md.
+- Verify both code and checkpoint on the remote branch.
+- If you cannot push, mark the work UNSAVED and provide a patch/recovery instructions.
 
-## Model effort guidance
+No prompt can guarantee a save after a hard cutoff with no warning. Frequent verified pushes are mandatory.
 
-Choose effort based on task risk, not habit:
-- Low/Medium: bounded documentation edits, mechanical changes, simple isolated fixes.
-- High: implementation of a subsystem, integration work, debugging across files, performance investigations.
-- Highest available: architecture trade-offs, difficult engine/platform failures, security-sensitive or data-loss risks.
+## Effort guidance
 
-Effort labels vary by Claude product/model. If a label is not available, use the closest available setting. Do not spend highest effort on routine file edits.
+- Low/Medium: bounded documentation and simple isolated edits.
+- High: subsystem implementation, integration, asset pipeline, debugging, and performance work.
+- Highest available: major architecture decisions, difficult platform failures, security or data-loss risks.
+
+Use the closest available effort level for the model. Do not spend highest effort on routine edits.
+
+## Final handoff
+
+Use docs/checkpoints/CHECKPOINT_TEMPLATE.md. State the task, branch, starting and latest verified remote SHA, what changed, tests actually run, asset needs/status, remaining work, and whether all changes are committed and remotely visible.

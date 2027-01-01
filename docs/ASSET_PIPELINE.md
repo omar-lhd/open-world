@@ -25,7 +25,7 @@ For every asset:
 7. Create LODs where needed.
 8. Test import and runtime rendering in the selected engine.
 9. Record file size and estimated runtime memory.
-10. Add the entry to docs/ASSET_REGISTRY.md.
+10. Add an entry to docs/ASSET_CATALOG.md and docs/ASSET_REGISTRY.md as appropriate.
 
 ## 4. Character workflow
 
@@ -36,6 +36,7 @@ For every asset:
 - Provide LODs appropriate to viewing distance.
 - Verify likeness/voice/name/logo permissions for each person represented.
 - Do not assume a model is game-ready because it opens in a 3D viewer.
+- Check whether the owner's existing character models include rigs, facial blend shapes, animations, textures, and usable source files before requesting more assets.
 
 ## 5. Environment workflow
 
@@ -46,15 +47,31 @@ For every asset:
 - Define region ownership so assets can be unloaded safely.
 - Document dependencies between a region and its assets.
 
-## 6. Runtime variants
+## 6. Proactive asset readiness
+
+At the start of every task and every handoff, the agent must:
+1. Inspect actual accessible asset folders and docs/ASSET_CATALOG.md.
+2. Compare available assets with the task's needs.
+3. Identify assets needed now and one to three milestones ahead.
+4. Mark each as available, unverified, needing processing, missing, restricted, or not needed.
+5. Create a specific request under docs/asset-requests/ for each material missing dependency.
+6. Tell the owner the exact requirements, reason, deadline/milestone, whether it blocks work, and what can continue without it.
+
+Do not ask for an asset too early if no upcoming milestone needs it. Do not wait until implementation is blocked if the dependency is predictable.
+
+## 7. Asset research and sourcing
+
+When web/search tools are available, agents should research specific candidate assets from suitable marketplaces or open libraries. For every candidate, verify the individual listing's current license and permissions, price, included files, format, rig/animations, texture content, file size if provided, and suitability for both target platforms. Provide a small curated shortlist with direct links and a recommendation. Do not assume marketplace-wide licensing or download restricted assets. Do not purchase anything without owner approval.
+
+## 8. Runtime variants
 
 Where justified, maintain platform-specific texture/mesh/audio variants while keeping a common source asset identity. Do not duplicate every asset without measuring the benefit and storage cost.
 
-## 7. Public repository restrictions
+## 9. Public repository restrictions
 
-The repository is public. Do not commit private source models, confidential assets, paid marketplace packages, or creator likeness assets unless their license explicitly permits public redistribution. A permission to feature an asset in the game does not automatically grant permission to redistribute the source file.
+The repository is public. Do not commit private source models, confidential assets, paid marketplace packages, permission evidence, or creator likeness assets unless the relevant license explicitly permits public redistribution. A permission to feature an asset in the game does not automatically grant permission to redistribute the source file.
 
-## 8. Large asset storage
+## 10. Large asset storage
 
 Before adopting Git LFS or external storage, compare:
 - Cost and free-tier limits.

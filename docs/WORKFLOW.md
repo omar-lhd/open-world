@@ -2,44 +2,44 @@
 
 ## 1. Task ownership
 
-Every agent receives one bounded task file under docs/tasks/. The task file defines:
-- Task ID and purpose.
-- Assigned subsystem/agent.
-- Starting branch and base commit.
-- Dependencies and interface contracts.
-- Allowed files and protected files.
-- Acceptance criteria.
-- Required tests.
-- Expected output and checkpoint path.
+Every agent receives one bounded task file under docs/tasks/. The task file defines purpose, owner, branch/base commit, dependencies, interfaces, allowed/protected files, asset readiness, acceptance criteria, tests, and checkpoint path.
 
-Do not assign two agents overlapping ownership of the same files or subsystem at the same time unless an integration lead explicitly coordinates it.
+Do not assign overlapping file/subsystem ownership without coordination.
 
 ## 2. Branch model
 
 - main: owner-approved stable baseline; no direct agent commits.
-- dev: optional integration branch, created only when the owner approves the integration workflow.
-- foundation/*: foundational project and governance work.
+- dev: optional integration branch, created only with owner approval.
+- foundation/*: foundational project/governance work.
 - feature/<task-id>-<short-name>: isolated implementation task.
 - fix/<task-id>-<short-name>: isolated bug fix.
 
-Start from the commit specified by the task. If it is unavailable, stop and report rather than guessing.
+Start from the task's exact base commit. If unavailable, report rather than guessing.
 
-## 3. Suggested parallel workstreams
+## 3. Proactive preflight and forward planning
 
-Only activate a workstream after its dependencies and interfaces exist:
-- Core / application foundation.
-- Player / camera / input.
-- World / regions / streaming.
-- Assets / characters / animation.
-- Vehicles / physics (only after approved design).
-- NPC / navigation (only after approved behavior scope).
-- Missions / dialogue / save state.
-- Presentation / UI / audio.
-- Performance / packaging / platform validation.
+Before implementation, each agent must:
+- Inspect the actual code, branch, assets, and task dependencies.
+- Give a concise preflight report.
+- Identify what can be reused and what is missing.
+- Look one to three likely milestones ahead.
+- Raise material architecture, integration, performance, licensing, storage, and asset needs early.
+- Create task-specific asset requests for missing assets using docs/ASSET_REQUEST_TEMPLATE.md.
+- Continue asset-independent work where safe.
 
-This list is not permission to create all systems in advance. The owner chooses active tasks based on the roadmap and dependency graph.
+Agents are collaborators, not passive instruction executors. They should challenge risky choices with evidence and recommend better options, without silently changing approved scope.
 
-## 4. Persistence and commit cadence
+## 4. Asset coordination
+
+- docs/ASSET_CATALOG.md tracks availability.
+- docs/ASSET_REGISTRY.md tracks rights and distributable asset records.
+- docs/asset-requests/ contains one request per missing asset dependency.
+- docs/ASSET_REQUEST_TEMPLATE.md is mandatory.
+- Every task and checkpoint has an asset-readiness assessment.
+- Owner-held source assets must be delivered through an owner-approved safe route. The Public repository is not a default storage location for private model sources.
+- Avoid two agents changing the shared asset catalog simultaneously. Task agents create their own request and checkpoint; the integration owner updates the shared catalog after review.
+
+## 5. Persistence and commit cadence
 
 AI agents must not assume their workspace automatically syncs with GitHub.
 
@@ -47,43 +47,30 @@ Required flow:
 1. Verify repository, branch, and starting commit.
 2. Sync the target branch.
 3. Make a small coherent change.
-4. Run the relevant validation.
-5. Commit and push the change.
+4. Run relevant validation.
+5. Commit and push.
 6. Verify the remote branch head.
-7. Update the task/checkpoint with the saved SHA.
+7. Update task/checkpoint with the saved SHA.
 8. Continue to the next coherent change.
 
-For longer tasks, repeat this sequence several times. Do not accumulate a large uncommitted diff.
+Do not allow more than 10–15 minutes of active work between verified pushes while remote access is available. Push sooner after a logical milestone. This is a safety ceiling, not a quota for meaningless commits.
 
-At a warning of approaching limits or possible interruption, execute the emergency checkpoint protocol in AGENTS.md immediately. Do not try to squeeze in one more feature.
+At the first warning of usage/context limit or interruption, execute the emergency checkpoint protocol in AGENTS.md immediately.
 
-## 5. Integration
+## 6. Integration
 
-A task branch is not integrated merely because it was pushed. Integration requires:
-- Review of changed files and diff.
-- Interface/architecture compatibility.
-- Tests and import/build validation.
-- No secrets or uncleared assets.
-- Updated docs and checkpoint.
-- Owner approval before merge.
+A pushed task branch is not integrated until the diff, contracts, tests, imports/build, asset rights, and checkpoint are reviewed. Do not merge without owner approval.
 
-Use pull requests for review. Do not merge without explicit approval.
+## 7. Conflict avoidance
 
-## 6. Conflict avoidance
+- One primary owner per subsystem.
+- Separate task files and branches.
+- Avoid multiple agents editing docs/CURRENT_STATE.md and docs/ASSET_CATALOG.md concurrently.
+- Each agent writes its own checkpoint and asset requests.
+- Integration owner updates shared status/catalog after review.
 
-- Assign one primary owner to each subsystem.
-- Use separate task files and branch names.
-- Avoid multiple agents editing shared state files such as docs/CURRENT_STATE.md.
-- Agents should write their own checkpoint; the integration lead updates CURRENT_STATE.md after review.
-- Communicate shared contract changes before coding them.
+## 8. Replacing an agent/model
 
-## 7. Replacing an agent or model
+A replacement agent needs only repository access, task file, assigned branch, AGENTS.md, docs/AGENT_PROMPT.md, current state, latest checkpoint, relevant architecture docs, and referenced asset IDs/storage access.
 
-A replacement agent should need only:
-- Repository URL and access.
-- Assigned branch and task file.
-- AGENTS.md / CLAUDE.md.
-- Current state and latest checkpoint.
-- Relevant subsystem/architecture docs.
-
-The outgoing agent must not require the new agent to read its private conversation. All essential state belongs in GitHub.
+The outgoing agent must not require the next agent to read its private conversation.

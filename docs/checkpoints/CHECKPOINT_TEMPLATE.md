@@ -33,7 +33,22 @@ State what changed in plain, factual terms.
 |---|---|---|
 | | | |
 
-## 6. Commits and persistence
+## 6. Asset readiness — mandatory
+
+- Catalog and registry inspected: YES / NO
+- Actual asset folders/workspace inspected: YES / NO
+- Assets used (IDs and paths/references):
+- Assets technically inspected/import-tested:
+- Assets needing processing:
+- Missing assets:
+- Upcoming asset needs (next 1–3 milestones):
+- Related asset request IDs:
+- Does a missing asset block this task/integration/validation:
+- Source research performed and verified listing/license links:
+- Exact owner action required:
+- If no assets were needed, explain why:
+
+## 7. Commits and persistence
 
 - Commit SHAs:
 - Push result:
@@ -41,7 +56,7 @@ State what changed in plain, factual terms.
 - Any uncommitted or unsaved work:
 - Recovery patch/location if not pushed:
 
-## 7. Tests and validation
+## 8. Tests and validation
 
 | Test/command | Environment | Result | Evidence/notes |
 |---|---|---|---|
@@ -49,22 +64,22 @@ State what changed in plain, factual terms.
 
 Never label an unrun test as passed.
 
-## 8. Decisions and deviations
+## 9. Decisions and deviations
 
 Record decisions, assumptions, and any deviation from the task or architecture.
 
-## 9. Known issues and risks
+## 10. Known issues and risks
 
 Include reproduction steps and impact where applicable.
 
-## 10. Integration contract
+## 11. Integration contract
 
 APIs, data formats, dependencies, branch/commit requirements, and conflicts to watch.
 
-## 11. Exact next action
+## 12. Exact next action
 
 Write the first concrete action the next agent should perform. Include file path and relevant symbol or test where possible.
 
-## 12. Owner decisions required
+## 13. Owner decisions required
 
 List only blocking decisions, with a short explanation.

@@ -20,6 +20,16 @@ Link relevant project/architecture/decision documents and prior checkpoint.
 
 List required merged or available systems and their exact versions/commits.
 
+## Asset readiness and requests
+
+- Required assets available:
+- Assets to inspect:
+- Missing assets:
+- Asset request IDs:
+- Is any missing asset blocking:
+- Safe temporary proxy allowed:
+- Exact asset specs and milestone required:
+
 ## Scope
 
 ### Allowed paths
@@ -39,6 +49,7 @@ List APIs, signals, data formats, dependencies, ownership, and compatibility rul
 
 - [ ] Observable requirement 1
 - [ ] Observable requirement 2
+- [ ] Asset readiness and rights status verified or explicitly NOT REQUIRED
 - [ ] Platform/build requirement
 - [ ] Documentation/checkpoint updated
 
@@ -49,10 +60,11 @@ List tests that must be executed and how results are recorded.
 ## Persistence requirements
 
 - Commit and push every coherent milestone.
+- While remote access is available, do not exceed 10–15 minutes of active work between verified pushes.
 - Verify remote visibility.
 - Record all SHAs.
 - Emergency checkpoint if interrupted or limits approach.
 
 ## Handoff
 
-Exact next task, dependencies, risks, and checkpoint path.
+Exact next task, dependencies, asset requests, risks, and checkpoint path.

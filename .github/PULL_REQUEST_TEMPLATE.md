@@ -16,18 +16,28 @@ What changed and why?
 - Android impact:
 - Offline behavior impact:
 
+## Asset readiness and rights
+
+- Catalog checked:
+- Assets used / IDs:
+- Assets newly supplied or changed:
+- Missing assets and request IDs:
+- License/permission verified:
+- Public redistribution cleared:
+- Package-size/runtime impact:
+
 ## Validation
 
 | Test | Result | Evidence |
 |---|---|---|
 | | PASS / FAIL / NOT RUN | |
 
-## Performance and assets
+## Performance and dependencies
 
 - Performance measurements:
 - Package/download-size impact:
-- Asset/license registry updated:
-- Any new dependency or plugin:
+- New dependency/plugin and license:
+- External asset links and listing-license evidence:
 
 ## Persistence
 
@@ -41,7 +51,8 @@ What changed and why?
 - [ ] Task acceptance criteria addressed.
 - [ ] No unrelated changes.
 - [ ] No secrets or uncleared assets added.
+- [ ] Asset catalog/registry and request records updated.
 - [ ] Documentation updated.
 - [ ] Checkpoint committed and pushed.
-- [ ] Unrun tests are clearly marked.
+- [ ] Unrun tests clearly marked.
 - [ ] No merge to main is requested implicitly.
