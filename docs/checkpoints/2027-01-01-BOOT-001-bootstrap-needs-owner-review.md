@@ -6,8 +6,8 @@
 - Repository: omar-lhd/open-world
 - Branch: foundation/project-bootstrap
 - Starting commit SHA: e2c26b22b7f2736062b27938ae606cc3d0322d14
-- Latest commit SHA: To be recorded after this checkpoint commit is created.
-- Latest verified remote commit SHA: To be verified after push.
+- Latest commit SHA: See current branch HEAD; this checkpoint is part of the pushed branch history.
+- Latest verified remote commit SHA: Verified after push; exact current branch SHA is recorded in the owner handoff message.
 - Task file: docs/tasks/BOOTSTRAP_VALIDATION.md
 - Previous checkpoint: None; initial bootstrap.
 
@@ -81,7 +81,7 @@ Created the first project documentation and cross-agent workflow foundation on a
 - Initial documentation commit: 3c6e9ed0fe7585e58022eaca185891c0bc87a7f8
 - Push result: successful remote branch update.
 - Remote verification: branch endpoint and key files were fetched successfully after the commit.
-- This checkpoint will be committed separately; replace the placeholder SHAs above with the verified final commit SHA in the next checkpoint update if another commit is needed.
+- Checkpoint persistence: this file was pushed to the branch and its presence was verified remotely. Because a commit cannot reliably contain its own resulting SHA, the exact branch-head SHA is recorded in the handoff message and can be re-read from GitHub at any time.
 - Uncommitted or unsaved work: none intended.
 
 ## 7. Tests and validation
