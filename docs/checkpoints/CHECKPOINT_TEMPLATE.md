@@ -10,6 +10,7 @@
 - Latest verified remote commit SHA:
 - Task file:
 - Previous checkpoint:
+- Related active agents/tasks/branches:
 
 ## 1. Outcome summary
 

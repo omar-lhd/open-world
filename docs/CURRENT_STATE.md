@@ -36,6 +36,14 @@
 - Multiplayer: not in initial scope.
 - Cloud saves/accounts/online dependencies: not in initial scope.
 
+## Automatic continuation and multi-agent coordination
+
+- Agents discover task, branch, latest verified SHA, and checkpoint from GitHub; the owner supplies no tracking fields.
+- Stale/mistyped tracking hints are corrected using remote evidence.
+- Multiple agents use separate workspaces, bounded tasks, canonical remote branches, and non-overlapping file scopes.
+- Existing active task branches must not be hijacked. Shared architecture/status/catalog docs are coordinator-owned.
+- Contributions integrate sequentially after review and tests. See docs/COORDINATION.md and docs/START_HERE.md.
+
 ## Agent operating model
 
 - AGENTS.md is the shared policy.

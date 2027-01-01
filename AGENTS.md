@@ -6,11 +6,19 @@ This file applies to every AI model, human contributor, automation agent, and fu
 
 1. Read this file and docs/AGENT_PROMPT.md completely.
 2. Read docs/PROJECT_BIBLE.md, docs/CURRENT_STATE.md, docs/KNOWN_ISSUES.md, docs/DECISIONS.md, and the latest relevant checkpoint.
-3. Read the assigned task specification under docs/tasks/.
+3. Automatically discover the active task from all remote branches, open PRs, recent commits, task files, and checkpoints. The owner does not provide tracking fields.
 4. Inspect the actual repository, branch, latest remote commit, working tree, code, tests, and available asset folders. Do not assume documentation proves implementation or file availability.
 5. Check for uncommitted work. Never overwrite, discard, reset, or silently reformat it.
 6. Identify dependencies, acceptance criteria, allowed/protected files, shared contracts, and asset readiness before editing.
 7. Give a concise preflight report: existing work, reusable assets/systems, missing dependencies, risks, asset needs, and the immediate plan. If the task is clear, proceed without asking for approval of routine decisions.
+
+## 1A. Automatic continuation
+
+The owner never has to provide or remember branch, task, commit, or checkpoint fields. Inspect all remote branches, PRs, commits, task files, and checkpoints at every session. Match the natural-language request to the correct work, correct stale/mistyped tracking hints from GitHub evidence, and inspect all actual commits after the latest checkpoint. Report the task/branch/checkpoint discovered; ask only for genuine blockers.
+
+## 1B. Multi-agent collaboration
+
+Read docs/COORDINATION.md. One task has one canonical remote branch and one owning agent. Claim a READY task by creating and verifying its canonical branch from the declared base. If the branch already exists, inspect its status/PR/checkpoint; never hijack an active task. Use separate workspaces and non-overlapping file ownership. Shared architecture/status/catalog docs are coordinator-owned unless delegated. Communicate through pushes, PRs, tasks, and checkpoints; integrate sequentially after review/tests. Never merge without owner approval.
 
 ## 2. Source of truth
 

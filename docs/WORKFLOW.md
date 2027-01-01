@@ -6,6 +6,14 @@ Every agent receives one bounded task file under docs/tasks/. The task file defi
 
 Do not assign overlapping file/subsystem ownership without coordination.
 
+## 1A. Automatic continuation
+
+Agents discover the active task, branch, remote SHA, PR, and checkpoint from GitHub. The owner does not supply tracking fields. Correct stale/mistyped hints using remote evidence and inspect actual changes after the checkpoint.
+
+## 1B. Parallel agents
+
+Read docs/COORDINATION.md. Agents work on separate tasks, workspaces, canonical branches, and non-overlapping file scopes. A canonical branch claims a task; if it exists, do not hijack it. Communicate through pushes, PRs, and checkpoints. Shared docs have one coordinator owner. Integrate sequentially after review and tests.
+
 ## 2. Branch model
 
 - main: owner-approved stable baseline; no direct agent commits.

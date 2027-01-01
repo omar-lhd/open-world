@@ -7,8 +7,12 @@ This repository may be worked on by different Claude models and other AI agents.
 1. Read AGENTS.md completely.
 2. Read docs/AGENT_PROMPT.md completely.
 3. Read docs/PROJECT_BIBLE.md, docs/CURRENT_STATE.md, docs/DECISIONS.md, docs/KNOWN_ISSUES.md, docs/ROADMAP.md, and the latest relevant checkpoint.
-4. Read the active task under docs/tasks/.
+4. Discover the active task, branch, latest remote SHA, PR, and checkpoint automatically from GitHub. Never ask the owner to provide or repeat these tracking details.
 5. Read docs/ASSET_CATALOG.md, docs/ASSET_REGISTRY.md, and docs/ASSET_PIPELINE.md before asset-related work.
+
+## Automatic continuation and parallel work
+
+The owner supplies no task/branch/commit/checkpoint fields. Inspect all remote branches, PRs, task files, commits, and checkpoints; correct outdated tracking hints; inspect actual changes after the latest checkpoint. Read docs/COORDINATION.md before parallel work. Claim a READY task through its canonical branch; if it already exists, do not hijack it. Work in a separate workspace and non-overlapping file scope.
 
 ## Expected behavior
 

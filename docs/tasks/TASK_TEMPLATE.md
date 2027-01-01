@@ -1,6 +1,6 @@
 # TASK-ID — Task title
 
-- Status: DRAFT / READY / IN_PROGRESS / BLOCKED / REVIEW / COMPLETE
+- Status: DRAFT / READY / CLAIMED / IN_PROGRESS / BLOCKED / REVIEW / COMPLETE
 - Priority:
 - Assigned agent/model:
 - Branch:
@@ -29,6 +29,13 @@ List required merged or available systems and their exact versions/commits.
 - Is any missing asset blocking:
 - Safe temporary proxy allowed:
 - Exact asset specs and milestone required:
+
+## Ownership and coordination
+
+- Canonical branch:
+- Exact base branch/commit:
+- Shared contracts:
+- Related active tasks:
 
 ## Scope
 
@@ -59,6 +66,7 @@ List tests that must be executed and how results are recorded.
 
 ## Persistence requirements
 
+- Claim the canonical branch; do not create a duplicate branch for this task.
 - Commit and push every coherent milestone.
 - While remote access is available, do not exceed 10–15 minutes of active work between verified pushes.
 - Verify remote visibility.

@@ -4,6 +4,12 @@ An offline-first, open-world 3D game for PC first, with Android planned as a lat
 
 This repository is the durable source of truth for project direction, architecture, implementation status, agent instructions, decisions, tasks, and handoffs.
 
+## One reusable instruction for every agent
+
+> Continue the Open World project from the latest verified GitHub state. Discover the active task, branch, and last checkpoint yourself; inspect the actual changes and resume safely. Do not ask me to fill in branch, task, commit, or checkpoint details unless a genuine conflict or missing permission blocks progress.
+
+The owner does not need to provide task, branch, commit, or checkpoint fields. See [docs/START_HERE.md](docs/START_HERE.md) and [docs/COORDINATION.md](docs/COORDINATION.md).
+
 ## Start here
 
 1. Read **AGENTS.md** before making changes.

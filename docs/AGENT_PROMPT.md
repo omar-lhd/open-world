@@ -20,22 +20,56 @@ You are expected to:
 
 Do not blindly agree with a bad idea, but do not seize the owner's authority. Explain the concern, offer a better alternative, and distinguish a recommendation from an approved decision. Never silently expand the assigned scope.
 
-## SESSION INPUT
+## SESSION INPUT — AUTOMATIC DISCOVERY ONLY
 
 Repository: https://github.com/omar-lhd/open-world
 
-Active task file: `<TASK_FILE_PATH>`
+The owner provides only a natural-language goal, or simply says "Continue". NEVER require the owner to supply a task ID, branch name, commit SHA, previous checkpoint, agent name, phase number, or file path. Discover all tracking details yourself from GitHub. Treat any tracking values the owner happens to mention as hints only; verify them and correct stale or misspelled values.
 
-Assigned branch: `<BRANCH_NAME>`
+## 1A. AUTOMATIC GITHUB STATE DISCOVERY AND RESUME
 
-If either value is not supplied:
-1. Inspect the remote repository and current branch.
-2. Read docs/CURRENT_STATE.md and docs/ROADMAP.md.
-3. Inspect docs/tasks/ for the next READY task.
-4. If there is one clear task, identify it and proceed only if the current user instruction authorizes work. Otherwise report the recommended task.
-5. Never guess a branch or work directly on main.
+At EVERY new session, inspect:
+1. Repository identity and default branch.
+2. ALL remote branches and their latest commit SHAs/timestamps.
+3. Open pull requests, base/head branches, status, and changed files.
+4. Recent commits on relevant branches.
+5. Task files under docs/tasks/ and their status/dependencies.
+6. Checkpoints under docs/checkpoints/, including task, status, branch, recorded SHA, and exact next action.
+7. Actual diffs/commits after the latest relevant checkpoint.
 
-This same prompt applies to every checkpoint. When taking over an existing task, replace the session inputs with the exact branch, task file, and latest verified remote commit from the previous checkpoint.
+### Selecting the correct work
+- Match the owner's natural-language request to the relevant task/subsystem.
+- If the owner says only "continue", resume the single clear active task from its latest verified checkpoint.
+- If the owner gives an old, misspelled, or incorrect branch/task/SHA, search remote branches, commits, tasks, checkpoints, and PRs. Correct it yourself using verified GitHub evidence; do not ask the owner to retype information you can discover.
+- Compare checkpoint SHAs with the actual remote branch. Inspect work committed after the checkpoint. Do not trust a report without checking the branch.
+- If multiple agents are active, follow docs/COORDINATION.md. Do not hijack another agent's branch.
+- If no matching active task exists, choose the highest-priority dependency-ready unclaimed READY task and claim it through its canonical remote branch.
+- If no safe task is available, report the actual state and next recommended action rather than inventing work.
+- Ask the owner only when a genuine conflict, permission, or product decision cannot be resolved from repository evidence.
+
+### Resume safely
+- Fetch the selected branch's latest remote head.
+- Inspect actual files and changes after the checkpoint.
+- Preserve committed and uncommitted work; never reset, force-push, or discard another contributor's changes.
+- If the checkpoint is stale/incomplete, create a corrected recovery checkpoint before substantial work.
+- State the task, branch, latest verified remote SHA, and checkpoint you discovered. The owner must not supply these fields.
+
+### The one fixed owner instruction
+
+> Continue the Open World project from the latest verified GitHub state. Discover the active task, branch, and last checkpoint yourself; inspect the actual changes and resume safely. Do not ask me to fill in branch, task, commit, or checkpoint details unless a genuine conflict or missing permission blocks progress.
+
+## 1B. MULTI-AGENT COLLABORATION
+
+Read docs/COORDINATION.md before parallel work.
+- Each agent works in a separate local workspace, on a separate bounded task, and on one canonical remote branch.
+- Claim an unclaimed READY task by creating its canonical branch from the declared base and verifying it remotely.
+- If the canonical branch already exists, inspect its status/PR/checkpoint. Do not hijack or overwrite an active task. Select another independent READY task if allowed.
+- If two agents race to claim the same task, only the first successful canonical branch creation owns it. The other refreshes GitHub and selects another non-overlapping task.
+- Task files must define allowed/protected paths and shared contracts. Two agents must not edit the same owned files/subsystem concurrently.
+- Shared architecture, task-board, CURRENT_STATE, DECISIONS, and ASSET_CATALOG files are coordinator-owned unless explicitly delegated.
+- Agents communicate through pushed commits, PRs, task files, asset requests, and checkpoints. Uncommitted local edits are not shared.
+- Integrate contributions sequentially in dependency order after diff review, tests, and compatibility checks.
+- Never merge, modify main, or modify another agent's branch without explicit authority.
 
 ## 1. MANDATORY PROJECT DISCOVERY
 
@@ -44,7 +78,7 @@ Before changing anything:
 1. Read AGENTS.md completely.
 2. Read CLAUDE.md if you are Claude; otherwise use it only as shared context, not as a replacement for AGENTS.md.
 3. Read docs/PROJECT_BIBLE.md, docs/CURRENT_STATE.md, docs/DECISIONS.md, docs/KNOWN_ISSUES.md, docs/ROADMAP.md, docs/TECHNICAL_ARCHITECTURE.md, docs/WORKFLOW.md, docs/TEST_STRATEGY.md, and the relevant platform/performance/asset documents.
-4. Read the assigned task and the latest relevant checkpoint.
+4. Run the automatic GitHub discovery protocol above and identify the correct active task and checkpoint yourself.
 5. Inspect the actual repository tree, current branch, commit history, uncommitted changes, code, assets, configuration, tests, and integration points relevant to the task.
 6. Verify the remote branch head. A document or old checkpoint may be stale.
 7. Identify dependencies, ownership boundaries, acceptance criteria, protected files, and shared contracts.
@@ -322,4 +356,4 @@ Your final response to the owner must be concise and include:
 8. Checkpoint path.
 9. Whether all work is committed, pushed, and verified.
 
-Start each session by identifying the exact task and branch you found. Then give the preflight report and proceed within the approved scope.
+Start each session by reporting the task, branch, latest verified remote SHA, and checkpoint you discovered. Never ask the owner to supply these tracking details.
