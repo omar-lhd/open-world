@@ -49,7 +49,17 @@ State what changed in plain, factual terms.
 - Exact owner action required:
 - If no assets were needed, explain why:
 
-## 7. Commits and persistence
+## 7. Multi-agent / integration status
+
+- Other active agents/tasks/branches discovered:
+- Shared files/contracts touched:
+- Potential file or interface overlap:
+- Dependencies on other branches:
+- PR status:
+- Integration status (NOT INTEGRATED / READY FOR REVIEW / INTEGRATED):
+- Required integration order / next coordination action:
+
+## 8. Commits and persistence
 
 - Commit SHAs:
 - Push result:
@@ -57,7 +67,7 @@ State what changed in plain, factual terms.
 - Any uncommitted or unsaved work:
 - Recovery patch/location if not pushed:
 
-## 8. Tests and validation
+## 9. Tests and validation
 
 | Test/command | Environment | Result | Evidence/notes |
 |---|---|---|---|
@@ -65,22 +75,22 @@ State what changed in plain, factual terms.
 
 Never label an unrun test as passed.
 
-## 9. Decisions and deviations
+## 10. Decisions and deviations
 
 Record decisions, assumptions, and any deviation from the task or architecture.
 
-## 10. Known issues and risks
+## 11. Known issues and risks
 
 Include reproduction steps and impact where applicable.
 
-## 11. Integration contract
+## 12. Integration contract
 
 APIs, data formats, dependencies, branch/commit requirements, and conflicts to watch.
 
-## 12. Exact next action
+## 13. Exact next action
 
 Write the first concrete action the next agent should perform. Include file path and relevant symbol or test where possible.
 
-## 13. Owner decisions required
+## 14. Owner decisions required
 
 List only blocking decisions, with a short explanation.
